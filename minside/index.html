@@ -2614,9 +2614,11 @@ async function loadGoals(now, todayStr, personalCalls){
   const liftPersonal = personalCalls.filter(c => c.created_at && c.created_at.startsWith(todayStr)).length;
   const motePersonal = personalCalls.filter(c => c.resultat === "møte" && c.created_at && c.created_at.startsWith(monthPrefix)).reduce((sum,c) => sum + (c.antall_beslutningstakere || 1), 0);
 
-  // Team-tall (krever at RLS på 'calls' gir lesetilgang til alle innloggede brukeres rader)
-  let liftTeam = liftPersonal, moteTeam = motePersonal;
+  // Team-tall: RLS på 'calls' gir bare egne rader og radene til eget team
+  let liftTeam = liftPersonal, moteTeam = motePersonal, teamSize = 1;
   try {
+    const { count } = await sb.from("team_members").select("user_id", { count: "exact", head: true }).eq("i_mal", true);
+    if(count) teamSize = count;
     const { data: teamToday } = await sb.from("calls").select("id").gte("created_at", todayStr + "T00:00:00");
     if(teamToday) liftTeam = teamToday.length;
 
@@ -2625,9 +2627,9 @@ async function loadGoals(now, todayStr, personalCalls){
   } catch(e){ /* faller tilbake til personlige tall hvis RLS ikke er åpnet ennå */ }
 
   setGoalBar("LiftPersonal", liftPersonal, liftMalDag);
-  setGoalBar("LiftTeam", liftTeam, liftMalDag * 2);
+  setGoalBar("LiftTeam", liftTeam, liftMalDag * teamSize);
   setGoalBar("MotePersonal", motePersonal, moteMalMnd);
-  setGoalBar("MoteTeam", moteTeam, moteMalMnd * 2);
+  setGoalBar("MoteTeam", moteTeam, moteMalMnd * teamSize);
 
   // Total fremgang = snitt av personlig løft i dag og personlig møte-fremgang denne måneden
   const liftPct = liftMalDag > 0 ? Math.min(100,(liftPersonal/liftMalDag)*100) : 0;
