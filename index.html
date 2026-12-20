@@ -33,6 +33,80 @@
   }
 }
 </script>
+<style>
+/* forside: finesser */
+.rot{display:inline-block;color:var(--accent);position:relative}
+.rot span{display:inline-block;animation:rotIn .5s ease both}
+@keyframes rotIn{from{opacity:0;transform:translateY(.35em)}to{opacity:1;transform:none}}
+.hero-grid{display:flex;flex-wrap:wrap;gap:56px;align-items:center;padding-top:56px;padding-bottom:72px}
+.hero-grid>.left{flex:1 1 460px;min-width:0;display:flex;flex-direction:column;gap:20px}
+.hero-grid>.right{flex:1 1 420px;min-width:0}
+.hero-grid h1{font-size:clamp(38px,4.6vw,58px)}
+.hero-grid h1 .rot{display:block;white-space:nowrap}
+.search.inline{margin:0;max-width:none}
+.trust{display:flex;flex-wrap:wrap;gap:18px;font-size:14px;color:var(--muted2)}
+.trust b{color:var(--ink);font-weight:600}
+/* demo */
+.demo{background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:0 30px 70px rgba(20,20,20,.09);overflow:hidden}
+.demo-bar{display:flex;gap:6px;padding:14px 18px;border-bottom:1px solid var(--line)}
+.demo-bar i{width:10px;height:10px;border-radius:50%;background:#e4e2da}
+.demo-body{padding:22px;display:flex;flex-direction:column;gap:16px;min-height:330px}
+.demo-input{display:flex;gap:10px}
+.demo-field{flex:1;border:1px solid var(--line2);border-radius:12px;padding:13px 16px;font-size:16px;font-variant-numeric:tabular-nums;min-height:48px}
+.demo-field .caret{display:inline-block;width:2px;height:18px;background:var(--accent);vertical-align:-3px;margin-left:1px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.demo-btn{background:var(--accent);color:#fff;border-radius:12px;padding:13px 18px;font-weight:600;font-size:15px}
+.demo-status{font-size:13px;color:var(--muted2);display:flex;align-items:center;gap:8px;min-height:18px}
+.dot3 i{display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--accent);margin-right:3px;animation:bounce 1s infinite}
+.dot3 i:nth-child(2){animation-delay:.15s}.dot3 i:nth-child(3){animation-delay:.3s}
+@keyframes bounce{0%,80%,100%{transform:translateY(0);opacity:.4}40%{transform:translateY(-4px);opacity:1}}
+.demo-result{display:flex;flex-direction:column;gap:12px;opacity:0;transform:translateY(8px);transition:opacity .4s,transform .4s}
+.demo-result.show{opacity:1;transform:none}
+.demo-co{font-weight:600;font-size:18px}
+.demo-meta{font-size:13px;color:var(--muted2)}
+.demo-people{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.demo-p{background:var(--bg);border-radius:12px;padding:14px}
+.demo-p small{display:block;font-size:12px;color:var(--muted2)}
+.demo-p b{display:block;font-weight:500;margin:4px 0}
+.demo-p a{font-variant-numeric:tabular-nums;color:var(--accent);font-weight:600}
+.demo-foot{font-size:12px;color:#9a9a92}
+/* sentralbord mot direkte */
+.vs{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+.vs-col{border-radius:20px;padding:28px;display:flex;flex-direction:column;gap:12px}
+.vs-col.bad{background:#fff;border:1px solid var(--line)}
+.vs-col.good{background:var(--dark);color:#fff}
+.vs-h{font-size:13px;font-weight:600;letter-spacing:.4px;text-transform:uppercase;color:var(--muted2)}
+.vs-col.good .vs-h{color:#7ed3a8}
+.bub{max-width:85%;padding:11px 15px;border-radius:16px;font-size:15px;line-height:1.45}
+.bub.them{background:var(--bg);align-self:flex-start;border-bottom-left-radius:4px}
+.bub.me{background:var(--accent-bg);color:var(--accent);align-self:flex-end;border-bottom-right-radius:4px}
+.vs-col.good .bub.them{background:#2a2a28;color:#fff}
+.vs-col.good .bub.me{background:#1f4d3d;color:#cdeedd}
+.vs-res{margin-top:auto;padding-top:12px;font-size:14px;color:var(--muted2)}
+.vs-col.good .vs-res{color:#a6a69e}
+.vs-res b{color:inherit;font-weight:600}
+.vs-col.bad .vs-res b{color:#b42318}.vs-col.good .vs-res b{color:#7ed3a8}
+/* kalkulator */
+.calc{background:#fff;border:1px solid var(--line);border-radius:24px;padding:36px;display:flex;flex-wrap:wrap;gap:40px;align-items:center}
+.calc>div{flex:1 1 320px;min-width:0}
+.calc label{font-weight:600;font-size:17px;display:block;margin-bottom:14px}
+.calc input[type=range]{width:100%;accent-color:var(--accent);height:28px}
+.calc-n{font-family:'Space Grotesk',sans-serif;font-size:20px;font-weight:600;margin-top:6px}
+.calc-big{font-family:'Space Grotesk',sans-serif;font-size:clamp(52px,7vw,84px);font-weight:600;letter-spacing:-3px;line-height:1;color:var(--accent);font-variant-numeric:tabular-nums}
+.calc-sub{color:var(--muted);font-size:15px;margin-top:10px;line-height:1.55}
+/* bransjer som ruller */
+.marquee{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#fff;padding:18px 0;-webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.marquee-track{display:flex;gap:44px;width:max-content;animation:slide 38s linear infinite;font-size:15px;color:var(--muted);white-space:nowrap}
+.marquee-track span::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--accent);margin-right:12px;vertical-align:2px}
+@keyframes slide{to{transform:translateX(-50%)}}
+.cta-band{background:var(--accent);color:#fff;border-radius:28px;padding:56px 40px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:18px}
+.cta-band h2{color:#fff}
+.cta-band p{margin:0;color:#cdeedd;font-size:17px}
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.marquee-track,.rot span,.dot3 i,.demo-field .caret{animation:none}.reveal,.demo-result{opacity:1;transform:none;transition:none}}
+@media (max-width:640px){.hero-grid{padding-top:32px;gap:36px}.demo-people{grid-template-columns:1fr}.calc{padding:26px}.cta-band{padding:40px 22px}}
+</style>
 </head>
 <body>
 <header class="wrap site-header">
@@ -47,25 +121,86 @@
     <button class="btn btn-ghost" onclick="doLogout()" data-auth="in" style="display:none">Logg ut</button>
   </nav>
 </header>
-<section class="wrap hero center">
-  <span class="pill">Laget av en selger, for selgere</span>
-  <h1>Fra org.nr til direktenummer på sekunder</h1>
-  <p class="lead">Dialr finner telefonnummeret til daglig leder og økonomisjef, så du slipper sentralbordet og kan bruke tiden på å selge.</p>
+<section class="wrap hero-grid">
+  <div class="left">
+    <span class="pill">Laget av en selger, for selgere</span>
+    <h1>Ring <span class="rot" id="rot" aria-live="polite"><span>daglig leder</span></span> direkte. Ikke sentralbordet.</h1>
+    <p class="lead">Skriv inn et org.nr, så finner Dialr direktenummeret til den som bestemmer. På sekunder, ikke minutter.</p>
+    <form class="search inline" id="heroSearch">
+      <label for="heroOrg" style="position:absolute;left:-9999px">Org.nr</label>
+      <input id="heroOrg" inputmode="numeric" placeholder="Skriv inn org.nr" autocomplete="off">
+      <button class="btn btn-accent" type="submit">Finn nummeret</button>
+    </form>
+    <div class="trust" id="heroNote"><span><b>~15 sek</b> per oppslag</span><span><b>50</b> numre om dagen</span><span><b>249 kr</b> i måneden</span></div>
+  </div>
+  <div class="right">
+    <div class="demo" aria-hidden="true">
+      <div class="demo-bar"><i></i><i></i><i></i></div>
+      <div class="demo-body">
+        <div class="demo-input"><div class="demo-field" id="dField"></div><div class="demo-btn">Søk opp</div></div>
+        <div class="demo-status" id="dStatus"></div>
+        <div class="demo-result" id="dRes">
+          <div><div class="demo-co" id="dCo"></div><div class="demo-meta" id="dMeta"></div></div>
+          <div class="demo-people">
+            <div class="demo-p"><small></small><b></b><a></a></div>
+            <div class="demo-p"><small></small><b></b><a></a></div>
+          </div>
+          <div class="demo-foot">Eksempeldata</div>
+        </div>
+      </div>
+    </div>
+  </div>
 </section>
-<section class="wrap" style="padding-bottom:80px">
-  <form class="search" id="heroSearch">
-    <label for="heroOrg" style="position:absolute;left:-9999px">Org.nr</label>
-    <input id="heroOrg" inputmode="numeric" placeholder="Skriv inn org.nr, f.eks. 923 456 789" autocomplete="off">
-    <button class="btn btn-accent" type="submit">Finn nummeret</button>
-  </form>
-  <div class="note" id="heroNote">Krever innlogging.</div>
+<div class="marquee" aria-hidden="true"><div class="marquee-track"><span>Regnskap og revisjon</span><span>Bygg og anlegg</span><span>Akvakultur og sjømat</span><span>Industri</span><span>Transport og logistikk</span><span>Eiendom</span><span>IT og konsulent</span><span>Varehandel</span><span>Helse og omsorg</span><span>Energi</span><span>Reiseliv</span><span>Landbruk</span><span>Regnskap og revisjon</span><span>Bygg og anlegg</span><span>Akvakultur og sjømat</span><span>Industri</span><span>Transport og logistikk</span><span>Eiendom</span><span>IT og konsulent</span><span>Varehandel</span><span>Helse og omsorg</span><span>Energi</span><span>Reiseliv</span><span>Landbruk</span></div></div>
+
+<section class="wrap section reveal">
+  <h2 style="max-width:640px;margin-bottom:28px">Samme samtale. To veldig forskjellige utfall.</h2>
+  <div class="vs">
+    <div class="vs-col bad">
+      <div class="vs-h">Via sentralbordet</div>
+      <div class="bub them">God dag, Eksempel Bygg, hvem søker du?</div>
+      <div class="bub me">Hei, jeg ser etter daglig leder.</div>
+      <div class="bub them">Hva gjelder det?</div>
+      <div class="bub me">Jeg ringer fra …</div>
+      <div class="bub them">Hun sitter i møte. Prøv igjen neste uke.</div>
+      <div class="vs-res">Resultat: <b>ingen samtale</b>, bare en ny lapp om å ringe neste uke.</div>
+    </div>
+    <div class="vs-col good">
+      <div class="vs-h">Direkte med Dialr</div>
+      <div class="bub them">Kari her.</div>
+      <div class="bub me">Hei Kari, jeg ringer fordi …</div>
+      <div class="bub them">Ja, det høres interessant ut. Send meg et forslag til tidspunkt.</div>
+      <div class="vs-res">Resultat: <b>møte booket</b> på første forsøk.</div>
+    </div>
+  </div>
 </section>
-<section class="band"><div class="wrap section"><div class="grid3">
-      <div class="card"><div class="step-num">1</div><div class="card-title">Søk eller last opp</div><p>Ett org.nr om gangen, eller en hel Excel-liste med selskaper du vil ringe.</p></div>
-      <div class="card"><div class="step-num">2</div><div class="card-title">Få riktig person</div><p>Navn, rolle og direktenummer til daglig leder og økonomisjef, sammen med ansatte og omsetning.</p></div>
+
+<section class="wrap reveal" style="padding-bottom:88px">
+  <div class="calc">
+    <div>
+      <label for="calcRange">Hvor mange selskaper ringer du i uken?</label>
+      <input type="range" id="calcRange" min="10" max="500" step="10" value="100">
+      <div class="calc-n" id="calcN"></div>
+    </div>
+    <div>
+      <div style="font-size:14px;color:var(--muted2);margin-bottom:6px">Tid du sparer hver uke</div>
+      <div class="calc-big" id="calcOut"></div>
+      <div class="calc-sub" id="calcSub"></div>
+      <div style="font-size:12px;color:#9a9a92;margin-top:8px">Regnet med 5 minutter manuelt mot 15 sekunder i Dialr per selskap.</div>
+    </div>
+  </div>
+</section>
+
+<section class="band reveal"><div class="wrap section">
+  <h2 style="margin-bottom:28px">Tre steg, så ringer du</h2>
+  <div class="grid3">
+      <div class="card"><div class="step-num">1</div><div class="card-title">Søk eller last opp</div><p>Ett org.nr, eller en hel Excel-liste med selskaper du vil ringe.</p></div>
+      <div class="card"><div class="step-num">2</div><div class="card-title">Få riktig person</div><p>Navn, rolle og direktenummer til daglig leder og økonomisjef, med ansatte og omsetning.</p></div>
       <div class="card"><div class="step-num">3</div><div class="card-title">Ring og følg opp</div><p>Ringelisten logger resultatet og hjelper deg å booke møtet.</p></div>
-</div></div></section>
-<section class="wrap section split">
+  </div>
+</div></section>
+
+<section class="wrap section split reveal">
   <div style="display:flex;flex-direction:column;gap:16px">
     <h2>Betal for numre, ikke for leting</h2>
     <p class="lead" style="font-size:17px">Hvert oppslag som gir et telefonnummer teller. Finner vi ikke noe, koster det ingenting.</p>
@@ -82,6 +217,14 @@
       <a class="btn btn-light" href="/login/">Opprett bruker</a>
     </div>
 </section>
+
+<section class="wrap reveal" style="padding-bottom:88px">
+  <div class="cta-band">
+    <h2>Neste samtale kan gå rett til sjefen</h2>
+    <p>Opprett bruker og gjør ditt første oppslag i dag.</p>
+    <a class="btn btn-light" id="heroCta" href="/login/">Kom i gang</a>
+  </div>
+</section>
 <footer class="site-footer">
   <div class="wrap">
     <div>dialr.no · <a href="mailto:kontakt@dialr.no">kontakt@dialr.no</a></div>
@@ -90,12 +233,70 @@
 </footer>
 <script src="/assets/nav.js"></script>
 <script>
-// Søkefeltet: innloggede går til Min side, andre til innlogging
-document.getElementById("heroSearch").addEventListener("submit",function(e){
-  e.preventDefault();
-  window.location.href = window.__innlogget ? "/minside/" : "/login/";
-});
-document.addEventListener("dialr:innlogget",function(){ window.__innlogget=true; var n=document.getElementById("heroNote"); if(n) n.textContent="Du er logget inn. Oppslag gjør du i Min side."; });
+(function(){
+  var lite = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Søkefeltet: innloggede går til Min side, andre til innlogging
+  document.getElementById("heroSearch").addEventListener("submit",function(e){
+    e.preventDefault();
+    window.location.href = window.__innlogget ? "/minside/" : "/login/";
+  });
+  document.addEventListener("dialr:innlogget",function(){
+    window.__innlogget=true;
+    var n=document.getElementById("heroNote"); if(n) n.textContent="Du er logget inn. Oppslag gjør du i Min side.";
+    var c=document.getElementById("heroCta"); if(c){ c.textContent="Gå til Min side"; c.href="/minside/"; }
+  });
+
+  // Ord som bytter i overskriften
+  var ord=["daglig leder","økonomisjefen","beslutningstakeren"], oi=0, rot=document.getElementById("rot");
+  if(!lite) setInterval(function(){ oi=(oi+1)%ord.length; rot.innerHTML="<span>"+ord[oi]+"</span>"; },2600);
+
+  // Demo: skriver org.nr, leter, viser resultat
+  var demo=[
+    {org:"923 456 789",co:"Eksempel Bygg AS",meta:"Bygg og anlegg · 24 ansatte · Lillestrøm",p:[["Daglig leder","Kari Nordmann","+47 900 00 000"],["Økonomisjef","Ola Hansen","+47 400 00 000"]]},
+    {org:"987 654 321",co:"Fjord Sjømat AS",meta:"Akvakultur · 41 ansatte · Ålesund",p:[["Daglig leder","Ingrid Berg","+47 911 11 111"],["Økonomisjef","Jonas Lie","+47 922 22 222"]]},
+    {org:"912 345 678",co:"Nord Regnskap AS",meta:"Regnskap · 12 ansatte · Bodø",p:[["Daglig leder","Per Olsen","+47 933 33 333"],["Økonomisjef","Sara Moe","+47 944 44 444"]]}
+  ];
+  var f=document.getElementById("dField"), st=document.getElementById("dStatus"), res=document.getElementById("dRes"), di=0;
+  function vis(d){
+    document.getElementById("dCo").textContent=d.co;
+    document.getElementById("dMeta").textContent=d.meta;
+    var ps=document.querySelectorAll(".demo-p");
+    d.p.forEach(function(x,i){ ps[i].querySelector("small").textContent=x[0]; ps[i].querySelector("b").textContent=x[1]; ps[i].querySelector("a").textContent=x[2]; });
+  }
+  function kjør(){
+    var d=demo[di]; di=(di+1)%demo.length;
+    res.classList.remove("show"); st.innerHTML=""; f.innerHTML='<span class="caret"></span>';
+    var t="", k=0;
+    var iv=setInterval(function(){
+      t+=d.org[k++]; f.innerHTML=t+'<span class="caret"></span>';
+      if(k>=d.org.length){
+        clearInterval(iv);
+        setTimeout(function(){
+          st.innerHTML='<span class="dot3"><i></i><i></i><i></i></span> Leter etter riktig person';
+          setTimeout(function(){ vis(d); st.textContent="Funnet på 14 sekunder"; res.classList.add("show"); setTimeout(kjør,4200); },1500);
+        },300);
+      }
+    },90);
+  }
+  if(lite){ vis(demo[0]); f.textContent=demo[0].org; res.classList.add("show"); } else kjør();
+
+  // Kalkulator: 5 minutter manuelt mot 15 sekunder i Dialr
+  var r=document.getElementById("calcRange"), n=document.getElementById("calcN"), out=document.getElementById("calcOut"), sub=document.getElementById("calcSub");
+  function regn(){
+    var v=+r.value, timer=v*(5-0.25)/60;
+    n.textContent=v+" selskaper i uken";
+    out.textContent=(timer<10?timer.toFixed(1).replace(".",","):Math.round(timer))+" t";
+    sub.textContent="Det er omtrent "+Math.round(timer*46)+" timer i året du kan bruke på å ringe i stedet for å lete.";
+  }
+  r.addEventListener("input",regn); regn();
+
+  // Seksjoner som glir inn
+  if(!lite && "IntersectionObserver" in window){
+    var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target);} }); },{threshold:.15});
+    document.querySelectorAll(".reveal").forEach(function(el){ io.observe(el); });
+  } else document.querySelectorAll(".reveal").forEach(function(el){ el.classList.add("in"); });
+})();
 </script>
 </body>
 </html>
