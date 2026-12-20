@@ -3,257 +3,99 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<link rel="icon" type="image/svg+xml" href="favicon.svg">
-<title>dialr — Finn direktenummeret til daglig leder</title>
-<meta name="description" content="dialr henter direktenummer og kontaktinfo til beslutningstakere i norske selskaper automatisk. Ideelt for møtebookere, selgere og SDR-er.">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<title>dialr – Finn direktenummeret til daglig leder</title>
+<meta name="description" content="dialr finner direktenummeret til daglig leder og økonomisjef i norske selskaper fra org.nr. For møtebookere, selgere og SDR-er. 249 kr per måned.">
 <meta name="robots" content="index, follow">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<meta property="og:title" content="dialr – Finn direktenummeret til daglig leder">
+<meta property="og:description" content="dialr finner direktenummeret til daglig leder og økonomisjef i norske selskaper fra org.nr. For møtebookere, selgere og SDR-er. 249 kr per måned.">
+<meta property="og:url" content="https://dialr.no/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="dialr">
+<link rel="canonical" href="https://dialr.no/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
-<style>
-*{box-sizing:border-box;margin:0;padding:0}
-:root{
-  --bg:#0a0a0f;--bg2:#111118;--bg3:#18181f;--border:#22222e;--border2:#2e2e3e;
-  --text:#f0f0f5;--muted:#6b6b80;--muted2:#4a4a5a;--accent:#7c6af7;--accent2:#9b8cff;
-  --accent-bg:rgba(124,106,247,0.08);--accent-border:rgba(124,106,247,0.25);
-  --green:#34d399;--green-bg:rgba(52,211,153,0.08);--green-border:rgba(52,211,153,0.2);
-  --red:#f87171;--yellow:#fbbf24;--blue:#60a5fa;
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/dialr.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "dialr",
+  "url": "https://dialr.no",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Web",
+  "description": "Norsk prospekteringsverktøy som finner direktenummeret til daglig leder og økonomisjef i norske selskaper fra org.nr.",
+  "offers": {
+    "@type": "Offer",
+    "price": "249",
+    "priceCurrency": "NOK"
+  }
 }
-body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;min-height:100vh;-webkit-font-smoothing:antialiased;}
-body::after{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");pointer-events:none;z-index:0;opacity:0.4;}
-.page{max-width:960px;margin:0 auto;padding:0 24px 80px;position:relative;z-index:1;}
-nav{display:flex;align-items:center;justify-content:space-between;padding:24px 0;border-bottom:1px solid var(--border);margin-bottom:60px;}
-.logo{font-family:'DM Mono',monospace;font-size:20px;font-weight:500;color:var(--text);text-decoration:none;letter-spacing:-0.02em;}
-.logo span{color:var(--accent)}
-.nav-right{display:flex;align-items:center;gap:8px;}
-.dropdown{position:relative;}
-.dropdown-btn{font-size:14px;color:var(--muted);background:none;border:none;cursor:pointer;font-family:'Inter',sans-serif;padding:8px 12px;border-radius:8px;transition:all 0.15s;display:flex;align-items:center;gap:4px;}
-.dropdown-btn:hover{color:var(--text);background:var(--bg3)}
-.dropdown-menu{display:none;position:absolute;top:calc(100% + 8px);right:0;background:var(--bg2);border:1px solid var(--border2);border-radius:12px;padding:8px;min-width:180px;z-index:100;box-shadow:0 8px 32px rgba(0,0,0,0.4);}
-.dropdown-menu a{display:block;padding:10px 14px;font-size:14px;color:var(--muted);text-decoration:none;border-radius:8px;transition:all 0.12s;}
-.dropdown-menu a:hover{color:var(--text);background:var(--bg3)}
-.dropdown.open .dropdown-menu{display:block;}
-.nav-cta{padding:8px 18px;background:var(--accent);border-radius:8px;font-size:13px;font-weight:600;color:#fff;text-decoration:none;transition:background 0.15s;white-space:nowrap;}
-.nav-cta:hover{background:var(--accent2)}
-.nav-logout{padding:8px 18px;background:transparent;border:1px solid var(--border2);border-radius:8px;font-size:13px;font-weight:500;color:var(--muted);cursor:pointer;font-family:'Inter',sans-serif;transition:all 0.15s;display:none;}
-.nav-logout:hover{border-color:var(--accent);color:var(--accent2)}
-.hero{text-align:center;margin-bottom:56px;}
-.hero-eyebrow{display:inline-flex;align-items:center;gap:8px;padding:6px 16px;background:var(--accent-bg);border:1px solid var(--accent-border);border-radius:100px;font-size:12px;color:var(--accent2);font-family:'DM Mono',monospace;letter-spacing:0.05em;margin-bottom:28px;}
-h1{font-size:clamp(40px,6vw,68px);font-weight:600;letter-spacing:-0.03em;line-height:1.05;color:var(--text);margin-bottom:20px;}
-h1 em{font-style:normal;color:transparent;background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;}
-.hero-sub{font-size:18px;color:var(--muted);font-weight:300;max-width:520px;margin:0 auto 40px;line-height:1.6;}
-.hero-stats{display:flex;align-items:center;justify-content:center;gap:32px;flex-wrap:wrap;}
-.hero-stat-num{font-size:28px;font-weight:600;color:var(--text);font-family:'DM Mono',monospace;}
-.hero-stat-label{font-size:12px;color:var(--muted);margin-top:2px;text-align:center;}
-.hero-stat-divider{width:1px;height:36px;background:var(--border2);}
-.login-required{display:none;align-items:center;gap:12px;padding:14px 20px;background:var(--accent-bg);border:1px solid var(--accent-border);border-radius:10px;margin-bottom:16px;font-size:14px;color:var(--accent2);}
-.login-required a{color:var(--accent2);font-weight:600;text-decoration:underline;}
-.app-shell{background:var(--bg2);border:1px solid var(--border);border-radius:20px;overflow:hidden;margin-bottom:24px;}
-.app-header{display:flex;align-items:center;gap:8px;padding:16px 24px;border-bottom:1px solid var(--border);background:var(--bg3);}
-.app-dot{width:10px;height:10px;border-radius:50%;}
-.app-dot:nth-child(1){background:#ff5f57}.app-dot:nth-child(2){background:#febc2e}.app-dot:nth-child(3){background:#28c840}
-.app-tabs{display:flex;gap:2px;padding:16px 24px 0;background:var(--bg2);}
-.app-tab{padding:10px 20px;border-radius:10px 10px 0 0;font-size:13px;font-weight:500;cursor:pointer;border:1px solid transparent;border-bottom:none;position:relative;bottom:-1px;background:transparent;color:var(--muted);transition:all 0.15s;}
-.app-tab.active{background:var(--bg3);color:var(--text);border-color:var(--border);border-bottom-color:var(--bg3);}
-.app-tab:not(.active):hover{color:var(--text)}
-.app-body{background:var(--bg3);border-top:1px solid var(--border);padding:32px;}
-.tab-panel{display:none}.tab-panel.active{display:block}
-.search-row{display:flex;gap:10px;}
-.search-input{flex:1;background:var(--bg2);border:1px solid var(--border2);border-radius:12px;padding:0 20px;height:52px;font-family:'DM Mono',monospace;font-size:17px;color:var(--text);outline:none;letter-spacing:0.05em;transition:border-color 0.15s,box-shadow 0.15s;}
-.search-input::placeholder{color:var(--muted2);font-size:15px;letter-spacing:0}
-.search-input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(124,106,247,0.15)}
-.search-btn{height:52px;padding:0 28px;background:var(--accent);border:none;border-radius:12px;color:#fff;font-size:14px;font-weight:600;cursor:pointer;transition:all 0.15s;display:flex;align-items:center;gap:8px;white-space:nowrap;font-family:'Inter',sans-serif;}
-.search-btn:hover{background:var(--accent2);transform:translateY(-1px)}.search-btn:disabled{opacity:0.4;cursor:not-allowed;transform:none}
-.result-card{display:none;margin-top:20px;background:var(--bg2);border:1px solid var(--border);border-radius:14px;overflow:hidden;}
-.result-header{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid var(--border);}
-.result-company{font-size:16px;font-weight:600;}.result-orgnr{font-family:'DM Mono',monospace;font-size:12px;color:var(--muted);}
-.result-grid{display:grid;grid-template-columns:1fr 1fr;}
-.result-cell{padding:16px 20px;border-bottom:1px solid var(--border);border-right:1px solid var(--border);}
-.result-cell:nth-child(even){border-right:none}.result-cell:nth-last-child(-n+2){border-bottom:none}
-.result-label{font-size:11px;color:var(--muted);font-family:'DM Mono',monospace;letter-spacing:0.08em;text-transform:uppercase;margin-bottom:6px;}
-.result-value{font-size:14px;font-weight:500;color:var(--text);}
-.result-value.phone{font-family:'DM Mono',monospace;font-size:18px;color:var(--accent2);}
-.result-value.empty{color:var(--muted2);font-weight:400}
-.drop-zone{border:1.5px dashed var(--border2);border-radius:14px;padding:48px 32px;text-align:center;cursor:pointer;transition:all 0.2s;position:relative;background:var(--bg2);}
-.drop-zone:hover,.drop-zone.over{border-color:var(--accent);background:var(--accent-bg);}
-.drop-zone input{position:absolute;inset:0;opacity:0;cursor:pointer;}
-.drop-icon{width:56px;height:56px;margin:0 auto 16px;background:var(--accent-bg);border:1px solid var(--accent-border);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:24px;transition:transform 0.2s;}
-.drop-zone:hover .drop-icon{transform:scale(1.05) rotate(-4deg)}
-.drop-title{font-size:15px;font-weight:500;margin-bottom:4px}.drop-sub{font-size:13px;color:var(--muted)}
-.file-pill{display:none;align-items:center;gap:10px;margin-top:14px;padding:12px 16px;background:var(--green-bg);border:1px solid var(--green-border);border-radius:10px;font-size:13px;color:var(--green);font-family:'DM Mono',monospace;}
-.file-pill-dot{width:6px;height:6px;background:var(--green);border-radius:50%;flex-shrink:0;}
-.err-pill{display:none;align-items:center;gap:10px;margin-top:12px;padding:12px 16px;background:rgba(248,113,113,0.08);border:1px solid rgba(248,113,113,0.2);border-radius:10px;font-size:13px;color:var(--red);}
-.run-btn{display:inline-flex;align-items:center;gap:8px;margin-top:20px;height:48px;padding:0 28px;background:var(--accent);border:none;border-radius:12px;color:#fff;font-size:14px;font-weight:600;cursor:pointer;transition:all 0.15s;font-family:'Inter',sans-serif;}
-.run-btn:hover{background:var(--accent2);transform:translateY(-1px)}.run-btn:disabled{opacity:0.35;cursor:not-allowed;transform:none}
-.progress-wrap{display:none;margin-top:24px;padding:20px;background:var(--bg2);border:1px solid var(--border);border-radius:12px;}
-.progress-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;}
-.progress-lbl{font-family:'DM Mono',monospace;font-size:11px;color:var(--muted);letter-spacing:0.1em;text-transform:uppercase;}
-.progress-count{font-family:'DM Mono',monospace;font-size:13px;color:var(--accent2);}
-.bar-bg{height:4px;background:var(--border2);border-radius:2px;overflow:hidden;}
-.bar-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:2px;width:0;transition:width 0.3s ease;}
-.progress-cur{margin-top:8px;font-family:'DM Mono',monospace;font-size:12px;color:var(--muted);min-height:18px;}
-.results-wrap{display:none;margin-top:20px}
-.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px;}
-@media(max-width:600px){.stats-row{grid-template-columns:repeat(2,1fr)}}
-.stat-box{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:16px;}
-.stat-n{font-family:'DM Mono',monospace;font-size:28px;font-weight:500;color:var(--accent2);line-height:1;margin-bottom:4px;}
-.stat-l{font-size:11px;color:var(--muted);font-family:'DM Mono',monospace;letter-spacing:0.07em;text-transform:uppercase;}
-.table-card{background:var(--bg2);border:1px solid var(--border);border-radius:14px;overflow:hidden;}
-.table-top{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid var(--border);}
-.table-title{font-size:14px;font-weight:600;}
-.dl-btn{display:flex;align-items:center;gap:6px;padding:8px 16px;background:transparent;border:1px solid var(--border2);border-radius:8px;color:var(--muted);font-size:12px;cursor:pointer;transition:all 0.15s;font-family:'Inter',sans-serif;}
-.dl-btn:hover{border-color:var(--accent);color:var(--accent2)}
-.tbl-wrap{overflow-x:auto}
-table{width:100%;border-collapse:collapse;font-size:13px}
-thead th{text-align:left;padding:10px 16px;font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted2);background:var(--bg3);border-bottom:1px solid var(--border);white-space:nowrap;}
-tbody tr{border-bottom:1px solid var(--border);transition:background 0.1s;}
-tbody tr:last-child{border-bottom:none}tbody tr:hover{background:rgba(124,106,247,0.04)}
-tbody td{padding:13px 16px;vertical-align:middle}
-.td-orgnr{font-family:'DM Mono',monospace;font-size:12px;color:var(--muted)}
-.td-firm{font-weight:500}.td-empty{color:var(--muted2)}
-.tag{display:inline-flex;align-items:center;padding:3px 9px;border-radius:100px;font-size:10px;font-family:'DM Mono',monospace;}
-.source-nettside{background:rgba(52,211,153,0.1);color:var(--green);border:1px solid rgba(52,211,153,0.2)}
-.source-1881{background:rgba(96,165,250,0.1);color:var(--blue);border:1px solid rgba(96,165,250,0.2)}
-.source-brreg{background:rgba(251,191,36,0.1);color:var(--yellow);border:1px solid rgba(251,191,36,0.2)}
-.source-empty{background:rgba(74,74,90,0.3);color:var(--muted2);border:1px solid var(--border2)}
-.spin{display:inline-block;width:14px;height:14px;border:2px solid rgba(255,255,255,0.2);border-top-color:#fff;border-radius:50%;animation:spin 0.55s linear infinite;}
-@keyframes spin{to{transform:rotate(360deg)}}
-@keyframes rowIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
-tbody tr{animation:rowIn 0.18s ease both}
-footer{margin-top:64px;padding-top:24px;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;}
-.footer-logo{font-family:'DM Mono',monospace;font-size:14px;color:var(--muted);text-decoration:none;}
-.footer-logo span{color:var(--accent)}
-.footer-links{display:flex;gap:16px;}
-.footer-links a{font-size:12px;color:var(--muted2);text-decoration:none;transition:color 0.15s;}
-.footer-links a:hover{color:var(--muted)}
-.footer-note{font-size:12px;color:var(--muted2);}
-</style>
+</script>
 </head>
 <body>
-<div class="page">
-
-<nav>
-  <a class="logo" href="/">dial<span>r</span></a>
-  <div class="nav-right">
-    <div class="dropdown">
-      <button class="dropdown-btn">Produkt &#9662;</button>
-      <div class="dropdown-menu">
-        <a href="/hvordan-det-fungerer/">Slik fungerer det</a>
-        <a href="/pris/">Pris</a>
-      </div>
-    </div>
-    <div class="dropdown">
-      <button class="dropdown-btn">Om dialr &#9662;</button>
-      <div class="dropdown-menu">
-        <a href="/om-oss/">Om oss</a>
-        <a href="/kontakt/">Kontakt</a>
-        <a href="/personvern/">Personvern</a>
-        <a href="/vilkar/">Vilkår for bruk</a>
-      </div>
-    </div>
-    <a class="nav-cta" href="/login/" id="loginNavBtn">Logg inn</a>
-    <a class="nav-cta" href="/minside/" id="minSideNavBtn" style="display:none;">Min side</a>
-    <button class="nav-logout" id="logoutNavBtn" onclick="doLogout()">Logg ut</button>
-  </div>
-</nav>
-
-<div class="hero">
-  <div class="hero-eyebrow">🎯 &nbsp;Finn direktenummeret</div>
-  <h1>Kom forbi<br><em>sentralbordet</em></h1>
-  <p class="hero-sub">Slå opp org.nr og få direktenummer til daglig leder eller økonomisjef automatisk.</p>
-  <div class="hero-stats">
-    <div><div class="hero-stat-num">3</div><div class="hero-stat-label">Kilder sjekkes</div></div>
-    <div class="hero-stat-divider"></div>
-    <div><div class="hero-stat-num">~15s</div><div class="hero-stat-label">Per oppslag</div></div>
-    <div class="hero-stat-divider"></div>
-    <div><div class="hero-stat-num">&#8734;</div><div class="hero-stat-label">Masseoppslag</div></div>
-  </div>
-</div>
-
-<div class="app-shell">
-  <div class="app-header">
-    <div class="app-dot"></div><div class="app-dot"></div><div class="app-dot"></div>
-  </div>
-  <div class="app-body" style="text-align:center;padding:56px 32px;" id="appCta">
-    <div style="width:56px;height:56px;margin:0 auto 20px;background:var(--accent-bg);border:1px solid var(--accent-border);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:24px;">🔒</div>
-    <div style="font-size:19px;font-weight:600;margin-bottom:10px;">Logg inn for å bruke oppslagsverktøyet</div>
-    <div style="font-size:14px;color:var(--muted);max-width:420px;margin:0 auto 28px;line-height:1.6;">Enkelt- og masseoppslag finner du nå inne på Min side. Opprett en bruker eller logg inn for å komme i gang.</div>
-    <a href="/login/" class="run-btn" style="text-decoration:none;">Logg inn / Opprett bruker</a>
-  </div>
-</div>
-
-<footer>
-  <a class="footer-logo" href="/">dial<span>r</span>.no</a>
-  <div class="footer-links">
-    <a href="/personvern/">Personvern</a>
-    <a href="/vilkar/">Vilkår for bruk</a>
+<header class="wrap site-header">
+  <a class="logo" href="/">dialr</a>
+  <nav class="site-nav" aria-label="Hovedmeny">
+    <a href="/hvordan-det-fungerer/">Slik fungerer det</a>
+    <a href="/pris/">Pris</a>
+    <a href="/om-oss/">Om dialr</a>
     <a href="/kontakt/">Kontakt</a>
+    <a class="btn btn-dark" href="/login/" data-auth="out">Logg inn</a>
+    <a class="btn btn-dark" href="/minside/" data-auth="in" style="display:none">Min side</a>
+    <button class="btn btn-ghost" onclick="doLogout()" data-auth="in" style="display:none">Logg ut</button>
+  </nav>
+</header>
+<section class="wrap hero center">
+  <span class="pill">Laget av en selger, for selgere</span>
+  <h1>Fra org.nr til direktenummer på sekunder</h1>
+  <p class="lead">Dialr finner telefonnummeret til daglig leder og økonomisjef, så du slipper sentralbordet og kan bruke tiden på å selge.</p>
+</section>
+<section class="wrap" style="padding-bottom:80px">
+  <form class="search" id="heroSearch">
+    <label for="heroOrg" style="position:absolute;left:-9999px">Org.nr</label>
+    <input id="heroOrg" inputmode="numeric" placeholder="Skriv inn org.nr, f.eks. 923 456 789" autocomplete="off">
+    <button class="btn btn-accent" type="submit">Finn nummeret</button>
+  </form>
+  <div class="note" id="heroNote">Krever innlogging.</div>
+</section>
+<section class="band"><div class="wrap section"><div class="grid3">
+      <div class="card"><div class="step-num">1</div><div class="card-title">Søk eller last opp</div><p>Ett org.nr om gangen, eller en hel Excel-liste med selskaper du vil ringe.</p></div>
+      <div class="card"><div class="step-num">2</div><div class="card-title">Få riktig person</div><p>Navn, rolle og direktenummer til daglig leder og økonomisjef, sammen med ansatte og omsetning.</p></div>
+      <div class="card"><div class="step-num">3</div><div class="card-title">Ring og følg opp</div><p>Ringelisten logger resultatet og hjelper deg å booke møtet.</p></div>
+</div></div></section>
+<section class="wrap section split">
+  <div style="display:flex;flex-direction:column;gap:16px">
+    <h2>Betal for numre, ikke for leting</h2>
+    <p class="lead" style="font-size:17px">Hvert oppslag som gir et telefonnummer teller. Finner vi ikke noe, koster det ingenting.</p>
   </div>
-  <div class="footer-note">Henter data fra Brreg, nettsider og 1881 &nbsp;·&nbsp; Bygget av Isak Bjørnstad</div>
+  <div class="price">
+      <div class="muted">Dialr</div>
+      <div class="price-amount"><b>249 kr</b><span class="muted">per måned</span></div>
+      <ul class="checks">
+        <li>Inntil 50 direktenumre per dag</li>
+        <li>Enkeltoppslag og masseoppslag via Excel</li>
+        <li>Ringeliste, samtalelogg og rapporter</li>
+        <li>Ingen bindingstid</li>
+      </ul>
+      <a class="btn btn-light" href="/login/">Opprett bruker</a>
+    </div>
+</section>
+<footer class="site-footer">
+  <div class="wrap">
+    <div>[Foretaksnavn] · Org.nr [ORG.NR] · [Adresse] · <a href="mailto:[e-postadresse]">[e-postadresse]</a></div>
+    <nav aria-label="Bunnmeny"><a href="/personvern/">Personvern</a><a href="/vilkar/">Vilkår</a><a href="/kontakt/">Kontakt</a><a href="/finn-direktenummer/">Guide</a></nav>
+  </div>
 </footer>
-</div>
-
+<script src="/assets/nav.js"></script>
 <script>
-let isLoggedIn = false;
-
-// DROPDOWN
-document.querySelectorAll(".dropdown-btn").forEach(btn=>{
-  btn.addEventListener("click",e=>{
-    e.stopPropagation();
-    const dd=btn.closest(".dropdown");
-    const wasOpen=dd.classList.contains("open");
-    document.querySelectorAll(".dropdown").forEach(d=>d.classList.remove("open"));
-    if(!wasOpen)dd.classList.add("open");
-  });
+// Søkefeltet: innloggede går til Min side, andre til innlogging
+document.getElementById("heroSearch").addEventListener("submit",function(e){
+  e.preventDefault();
+  window.location.href = window.__innlogget ? "/minside/" : "/login/";
 });
-document.addEventListener("click",()=>document.querySelectorAll(".dropdown").forEach(d=>d.classList.remove("open")));
-
-let sb = null;
-
-// Load Supabase and check auth
-(function(){
-  const script=document.createElement("script");
-  script.src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2";
-  script.onload=async function(){
-    const SUPABASE_URL="https://lvhlslkiaazuytezajsw.supabase.co";
-    const SUPABASE_KEY="sb_publishable_FsGNBrVWfEYf4O0a6A3dTw_DiW7YITe";
-    // Bruker sessionStorage i stedet for localStorage: sesjonen folger deg
-    // mellom sidene mens fanen er apen, men huskes ikke neste gang du apner
-    // nettsiden i en ny fane/okt - da ma man logge inn pa nytt.
-    sb=supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{storage:window.sessionStorage}});
-    window._sb=sb;
-    const {data:{session}}=await sb.auth.getSession();
-    if(session){
-      const {data:profile}=await sb.from("profiles").select("approved").eq("email",session.user.email).single();
-      if(profile&&profile.approved){
-        isLoggedIn=true;
-        document.getElementById("loginNavBtn").style.display="none";
-        document.getElementById("minSideNavBtn").style.display="flex";
-        document.getElementById("logoutNavBtn").style.display="block";
-        // Ikke tving innloggede brukere videre - de skal fortsatt kunne
-        // besoke forsiden (f.eks. via logo-lenken) uten a bli kastet rett
-        // tilbake til Min side. Bytt bare ut CTA-boksen med en som peker dit.
-        const cta=document.getElementById("appCta");
-        if(cta){
-          cta.innerHTML=`
-            <div style="width:56px;height:56px;margin:0 auto 20px;background:var(--green-bg);border:1px solid var(--green-border);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:24px;">✅</div>
-            <div style="font-size:19px;font-weight:600;margin-bottom:10px;">Du er logget inn</div>
-            <div style="font-size:14px;color:var(--muted);max-width:420px;margin:0 auto 28px;line-height:1.6;">Enkelt- og masseoppslag finner du inne på Min side.</div>
-            <a href="/minside/" class="run-btn" style="text-decoration:none;">Gå til Min side</a>
-          `;
-        }
-      }
-    }
-  };
-  document.head.appendChild(script);
-})();
-
-async function doLogout(){
-  if(window._sb) await window._sb.auth.signOut();
-  window.location.reload();
-}
-
+document.addEventListener("dialr:innlogget",function(){ window.__innlogget=true; var n=document.getElementById("heroNote"); if(n) n.textContent="Du er logget inn. Oppslag gjør du i Min side."; });
 </script>
 </body>
 </html>

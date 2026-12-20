@@ -3,187 +3,62 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Vilkår for bruk — dialr</title>
-<meta name="description" content="Les vilkårene for bruk av dialr, inkludert betalingsbetingelser og ansvarsfraskrivelse.">
-<meta name="keywords" content="dialr vilkår, brukervilkår">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<title>Vilkår for bruk – dialr</title>
+<meta name="description" content="Vilkår for bruk av dialr, et prospekteringsverktøy for B2B-salg.">
 <meta name="robots" content="index, follow">
-<meta property="og:title" content="Vilkår for bruk — dialr">
-<meta property="og:description" content="Les vilkårene for bruk av dialr, inkludert betalingsbetingelser og ansvarsfraskrivelse.">
+<meta property="og:title" content="Vilkår for bruk – dialr">
+<meta property="og:description" content="Vilkår for bruk av dialr, et prospekteringsverktøy for B2B-salg.">
 <meta property="og:url" content="https://dialr.no/vilkar">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="dialr">
 <link rel="canonical" href="https://dialr.no/vilkar">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
-<style>
-*{box-sizing:border-box;margin:0;padding:0}
-:root{
-  --bg:#0a0a0f;--bg2:#111118;--bg3:#18181f;--border:#22222e;--border2:#2e2e3e;
-  --text:#f0f0f5;--muted:#6b6b80;--muted2:#4a4a5a;--accent:#7c6af7;--accent2:#9b8cff;
-  --accent-bg:rgba(124,106,247,0.08);--accent-border:rgba(124,106,247,0.25);
-}
-body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;min-height:100vh;-webkit-font-smoothing:antialiased;}
-body::after{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");pointer-events:none;z-index:0;opacity:0.4;}
-.page{max-width:1100px;margin:0 auto;padding:0 24px 80px;position:relative;z-index:1;}
-nav{display:flex;align-items:center;justify-content:space-between;padding:24px 0;border-bottom:1px solid var(--border);margin-bottom:80px;}
-.logo{font-family:'DM Mono',monospace;font-size:20px;font-weight:500;color:var(--text);text-decoration:none;}
-.logo span{color:var(--accent)}
-.nav-links{display:flex;align-items:center;gap:24px;}
-.nav-link{font-size:14px;color:var(--muted);text-decoration:none;transition:color 0.15s;}
-.nav-link:hover{color:var(--text)}
-.nav-cta{padding:8px 18px;background:var(--accent);border-radius:8px;font-size:13px;font-weight:600;color:#fff;text-decoration:none;transition:background 0.15s;}
-.nav-cta:hover{background:var(--accent2)}
-
-.doc-wrap{max-width:720px;margin:0 auto;}
-.doc-eyebrow{display:inline-flex;align-items:center;gap:8px;padding:6px 16px;background:var(--accent-bg);border:1px solid var(--accent-border);border-radius:100px;font-size:12px;color:var(--accent2);font-family:'DM Mono',monospace;letter-spacing:0.05em;margin-bottom:28px;}
-.doc-title{font-size:clamp(32px,4vw,48px);font-weight:600;letter-spacing:-0.03em;margin-bottom:12px;}
-.doc-date{font-size:13px;color:var(--muted);font-family:'DM Mono',monospace;margin-bottom:56px;}
-
-.doc-section{margin-bottom:48px;}
-.doc-section h2{font-size:18px;font-weight:600;color:var(--text);margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid var(--border);}
-.doc-section p{font-size:15px;color:var(--muted);line-height:1.8;margin-bottom:12px;}
-.doc-section p:last-child{margin-bottom:0}
-.doc-section ul{list-style:none;display:flex;flex-direction:column;gap:10px;margin-bottom:12px;}
-.doc-section ul li{font-size:15px;color:var(--muted);line-height:1.7;padding-left:20px;position:relative;}
-.doc-section ul li::before{content:'○';position:absolute;left:0;color:var(--accent);font-size:10px;top:4px;}
-.doc-section strong{color:var(--text);font-weight:500;}
-.doc-section a{color:var(--accent2);text-decoration:none;}
-.doc-section a:hover{text-decoration:underline;}
-
-footer{margin-top:64px;padding-top:24px;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;}
-.footer-logo{font-family:'DM Mono',monospace;font-size:14px;color:var(--muted);text-decoration:none;}
-.footer-logo span{color:var(--accent)}
-.footer-note{font-size:12px;color:var(--muted2);}
-
-.nav-links{display:flex;align-items:center;gap:8px;}
-.dropdown{position:relative;}
-.dropdown-btn{font-size:14px;color:var(--muted);background:none;border:none;cursor:pointer;font-family:'Inter',sans-serif;padding:8px 12px;border-radius:8px;transition:all 0.15s;display:flex;align-items:center;gap:4px;}
-.dropdown-btn:hover{color:var(--text);background:var(--bg3)}
-.arrow{font-size:10px;}
-.dropdown-menu{display:none;position:absolute;top:calc(100% + 8px);left:0;background:var(--bg2);border:1px solid var(--border2);border-radius:12px;padding:8px;min-width:180px;z-index:100;box-shadow:0 8px 32px rgba(0,0,0,0.4);}
-.dropdown-menu a{display:block;padding:10px 14px;font-size:14px;color:var(--muted);text-decoration:none;border-radius:8px;transition:all 0.12s;}
-.dropdown-menu a:hover{color:var(--text);background:var(--bg3)}
-.dropdown.open .dropdown-menu{display:block;}
-
-.footer-links{display:flex;gap:16px;}
-.footer-links a{font-size:12px;color:var(--muted2);text-decoration:none;transition:color 0.15s;}
-.footer-links a:hover{color:var(--muted)}
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/dialr.css">
 </head>
 <body>
-<div class="page">
-
-<nav>
-  <a class="logo" href="/">dial<span>r</span></a>
-  <div class="nav-links">
-    <div class="dropdown">
-      <button class="nav-link dropdown-btn">Produkt <span class="arrow">&#9662;</span></button>
-      <div class="dropdown-menu">
-        <a href="/hvordan-det-fungerer">Slik fungerer det</a>
-        <a href="/pris">Pris</a>
-      </div>
-    </div>
-    <div class="dropdown">
-      <button class="nav-link dropdown-btn">Om dialr <span class="arrow">&#9662;</span></button>
-      <div class="dropdown-menu">
-        <a href="/om-oss">Om oss</a>
-        <a href="/kontakt">Kontakt</a>
-        <a href="/personvern">Personvern</a>
-        <a href="/vilkar">Vilkår for bruk</a>
-      </div>
-    </div>
-    <a class="nav-cta" href="/">Kom i gang</a>
+<header class="wrap site-header">
+  <a class="logo" href="/">dialr</a>
+  <nav class="site-nav" aria-label="Hovedmeny">
+    <a href="/hvordan-det-fungerer/">Slik fungerer det</a>
+    <a href="/pris/">Pris</a>
+    <a href="/om-oss/">Om dialr</a>
+    <a href="/kontakt/">Kontakt</a>
+    <a class="btn btn-dark" href="/login/" data-auth="out">Logg inn</a>
+    <a class="btn btn-dark" href="/minside/" data-auth="in" style="display:none">Min side</a>
+    <button class="btn btn-ghost" onclick="doLogout()" data-auth="in" style="display:none">Logg ut</button>
+  </nav>
+</header>
+<section class="wrap hero" style="padding-bottom:40px">
+  <span class="pill">Vilkår for bruk</span>
+  <h1>Vilkår for bruk</h1>
+  <div class="updated">Sist oppdatert 20. desember 2026</div>
+</section>
+<div class="wrap legal">
+  <nav class="toc" aria-label="Innhold"><div class="toc-title">INNHOLD</div><a href="#s1">1. Hvem vi er</a><a href="#s2">2. Hva Dialr er</a><a href="#s3">3. Bruker og tilgang</a><a href="#s4">4. Tillatt bruk</a><a href="#s5">5. Ditt ansvar når du kontakter noen</a><a href="#s6">6. Kvoter</a><a href="#s7">7. Pris og betaling</a><a href="#s8">8. Riktighet</a><a href="#s9">9. Ansvarsbegrensning</a><a href="#s10">10. Stenging av bruker</a><a href="#s11">11. Endringer</a><a href="#s12">12. Lovvalg</a></nav>
+  <div class="legal-body">
+    <section id="s1"><h2>1. Hvem vi er</h2><p>Dialr leveres av [Foretaksnavn], org.nr [ORG.NR], [Adresse], [e-postadresse] («Dialr», «vi»). Vilkårene gjelder for alle som oppretter bruker eller bruker tjenesten på dialr.no («du»).</p></section>
+    <section id="s2"><h2>2. Hva Dialr er</h2><p>Dialr er et verktøy for B2B-salg. Du legger inn organisasjonsnummer, og Dialr setter sammen kontaktinformasjon til personer i deres rolle i bedriften, som daglig leder og økonomisjef. Opplysningene hentes fra offentlige registre og åpne kilder.</p></section>
+    <section id="s3"><h2>3. Bruker og tilgang</h2><p>Dialr selges bare til næringsdrivende. Du må være minst 18 år og opprette bruker på vegne av en virksomhet. Avtalen er derfor ikke et forbrukerkjøp, og angrerettloven gjelder ikke. Nye brukere godkjennes manuelt, og vi kan avslå en søknad uten å oppgi grunn.</p><p>Brukeren er personlig. Du kan ikke dele innlogging, og du er ansvarlig for alt som skjer på brukeren din.</p></section>
+    <section id="s4"><h2>4. Tillatt bruk</h2><p>Opplysninger fra Dialr kan bare brukes til å kontakte bedrifter om relevante produkter og tjenester (B2B). Du kan ikke bruke dem mot privatpersoner, til forbrukersalg eller til noe som er ulovlig.</p><p>Du kan ikke selge, dele eller publisere opplysninger fra Dialr videre, eller bygge egne registre eller tjenester av dem.</p><p>Du kan ikke hente ut data automatisk, omgå kvoter eller tekniske sperrer, eller belaste tjenesten unormalt.</p></section>
+    <section id="s5"><h2>5. Ditt ansvar når du kontakter noen</h2><p>Du er selv ansvarlig for at kontakten du tar er lovlig. Det betyr blant annet å følge markedsføringsloven, personopplysningsloven og GDPR. Når du lagrer og bruker opplysninger fra Dialr i din egen virksomhet, er du selv behandlingsansvarlig for den bruken.</p><p>Du må følge reglene om telefonmarkedsføring i markedsføringsloven §§ 12 og 16. Ringer du enkeltpersonforetak eller andre der en privatperson kan ha reservert seg, må du sjekke nummeret mot Reservasjonsregisteret før du ringer.</p><p>Ber noen deg om å ikke kontakte dem igjen, er det en reservasjon direkte hos deg. Den skal du respektere, og du skal slette eller sperre opplysningene om vedkommende hos deg.</p><p>Ber noen om innsyn eller sletting og nevner Dialr, skal du henvise dem til oss.</p></section>
+    <section id="s6"><h2>6. Kvoter</h2><p>Abonnementet gir inntil 50 telefonnumre per dag. Et oppslag teller når det gir et telefonnummer. I tillegg har hver bruker en grense på hvor mange oppslag som kan kjøres per dag. Kvotene nullstilles ved midnatt norsk tid, og vi kan justere dem med varsel.</p></section>
+    <section id="s7"><h2>7. Pris og betaling</h2><p>Prisen står på dialr.no/pris. Abonnementet betales via Stripe når du oppretter bruker, og deretter månedlig på forskudd. Det fornyes automatisk til du sier det opp. Nye brukere godkjennes manuelt. Blir du ikke godkjent, får du hele beløpet tilbake. Feiler en betaling, kan tilgangen stenges til betalingen er i orden.</p><p>Du kan si opp når som helst, og har da tilgang ut perioden du har betalt for. Vi gir ikke refusjon for påbegynte perioder.</p></section>
+    <section id="s8"><h2>8. Riktighet</h2><p>Vi gjør vårt beste for at opplysningene er riktige, men vi garanterer ikke at de er fullstendige, oppdaterte eller korrekte. Sjekk viktige opplysninger før du bruker dem.</p></section>
+    <section id="s9"><h2>9. Ansvarsbegrensning</h2><p>Dialr leveres som den er. Vi er ikke ansvarlige for indirekte tap, tapt fortjeneste eller tap som følge av at du har brukt opplysninger i strid med disse vilkårene eller loven. Vårt samlede ansvar er uansett begrenset til det du har betalt de siste tre månedene. Begrensningene gjelder ikke tap vi har voldt med forsett eller grov uaktsomhet.</p><p>Du holder Dialr skadesløs for krav fra andre som skyldes din bruk av tjenesten i strid med vilkårene eller loven.</p></section>
+    <section id="s10"><h2>10. Stenging av bruker</h2><p>Bryter du vilkårene, kan vi stenge brukeren din med umiddelbar virkning og uten refusjon.</p></section>
+    <section id="s11"><h2>11. Endringer</h2><p>Vi kan endre vilkårene. Ved vesentlige endringer varsler vi deg på e-post minst 14 dager før de trer i kraft.</p></section>
+    <section id="s12"><h2>12. Lovvalg</h2><p>Norsk lov gjelder. Tvister løses ved Oslo tingrett.</p></section>
   </div>
-</nav>
-
-<div class="doc-wrap">
-  <div class="doc-eyebrow">📋 &nbsp;Juridisk</div>
-  <div class="doc-title">Vilkår for bruk</div>
-  <div class="doc-date">Sist oppdatert: 3. juni 2026</div>
-
-  <div class="doc-section">
-    <h2>1. Om tjenesten</h2>
-    <p>dialr er en digital tjeneste som hjelper brukere med å finne kontaktinformasjon til beslutningstakere i norske selskaper. Data hentes fra Brønnøysundregistrene, selskapers nettsider og 1881.no. Tjenesten leveres av Bjørnstad dialr ved Isak André Bjørnstad.</p>
-    <p>Ved å bruke dialr aksepterer du disse vilkårene i sin helhet.</p>
-  </div>
-
-  <div class="doc-section">
-    <h2>2. Abonnement og betaling</h2>
-    <p>Tilgang til dialr krever et aktivt abonnement. Følgende gjelder for betaling:</p>
-    <ul>
-      <li>Prisen er 249 kr per måned i lanseringsperioden</li>
-      <li>Betaling håndteres av Stripe og trekkes månedlig</li>
-      <li>Det er ingen bindingstid og du kan avslutte når som helst</li>
-      <li>Ved avslutning beholder du tilgang ut inneværende betalingsperiode</li>
-      <li>Vi forbeholder oss retten til å endre prisen med 30 dagers varsel</li>
-    </ul>
-  </div>
-
-  <div class="doc-section">
-    <h2>3. Lisens og tilgang</h2>
-    <p>Abonnementet gir én personlig lisens til bruk av dialr. Lisensen er ikke overførbar og skal ikke deles med andre. Misbruk av lisensen kan føre til umiddelbar oppsigelse av abonnementet uten refusjon.</p>
-  </div>
-
-  <div class="doc-section">
-    <h2>4. Ansvarsbegrensning</h2>
-    <p>dialr henter data fra offentlig tilgjengelige kilder, men vi kan ikke garantere at informasjonen alltid er korrekt, komplett eller oppdatert. Følgende gjelder:</p>
-    <ul>
-      <li>Vi garanterer ikke en bestemt treffrate for kontaktinformasjon</li>
-      <li>Vi er ikke ansvarlige for beslutninger tatt på bakgrunn av data hentet fra tjenesten</li>
-      <li>Vi er ikke ansvarlige for driftsavbrudd eller tekniske feil</li>
-      <li>Maksimalt erstatningsansvar er begrenset til beløpet betalt siste måned</li>
-    </ul>
-  </div>
-
-  <div class="doc-section">
-    <h2>5. Akseptabel bruk</h2>
-    <p>Du forplikter deg til å bruke dialr på en lovlig og ansvarlig måte. Følgende er ikke tillatt:</p>
-    <ul>
-      <li>Automatisert massehøsting av data fra tjenesten</li>
-      <li>Videreselge eller distribuere data hentet fra tjenesten</li>
-      <li>Bruke tjenesten til ulovlig markedsføring eller spam</li>
-      <li>Forsøk på å omgå sikkerhetstiltak eller tilgangskontroll</li>
-    </ul>
-  </div>
-
-  <div class="doc-section">
-    <h2>6. Endringer i vilkårene</h2>
-    <p>Vi forbeholder oss retten til å oppdatere disse vilkårene. Ved vesentlige endringer vil aktive abonnenter varsles på e-post. Fortsatt bruk av tjenesten etter varsling anses som aksept av nye vilkår.</p>
-  </div>
-
-  <div class="doc-section">
-    <h2>7. Gjeldende lov</h2>
-    <p>Disse vilkårene er underlagt norsk rett. Eventuelle tvister skal forsøkes løst i minnelighet. Dersom dette ikke lykkes, er Oslo tingrett verneting.</p>
-  </div>
-
-  <div class="doc-section">
-    <h2>8. Kontakt</h2>
-    <p>Spørsmål om disse vilkårene kan rettes til <a href="mailto:isakandre@gmail.com">isakandre@gmail.com</a>.</p>
-  </div>
-
 </div>
-
-<footer>
-  <a class="footer-logo" href="/">dial<span>r</span>.no</a>
-  <div class="footer-links">
-    <a href="/personvern">Personvern</a>
-    <a href="/vilkar">Vilkår for bruk</a>
-    <a href="/kontakt">Kontakt</a>
+<footer class="site-footer">
+  <div class="wrap">
+    <div>[Foretaksnavn] · Org.nr [ORG.NR] · [Adresse] · <a href="mailto:[e-postadresse]">[e-postadresse]</a></div>
+    <nav aria-label="Bunnmeny"><a href="/personvern/">Personvern</a><a href="/vilkar/">Vilkår</a><a href="/kontakt/">Kontakt</a><a href="/finn-direktenummer/">Guide</a></nav>
   </div>
-  <div class="footer-note">Henter data fra Brreg, nettsider og 1881 &nbsp;·&nbsp; Bygget av Isak Bjørnstad</div>
 </footer>
-</div>
-<script>
-document.querySelectorAll('.dropdown-btn').forEach(btn=>{
-  btn.addEventListener('click',e=>{
-    e.stopPropagation();
-    const dd=btn.closest('.dropdown');
-    const wasOpen=dd.classList.contains('open');
-    document.querySelectorAll('.dropdown').forEach(d=>d.classList.remove('open'));
-    if(!wasOpen)dd.classList.add('open');
-  });
-});
-document.addEventListener('click',()=>document.querySelectorAll('.dropdown').forEach(d=>d.classList.remove('open')));
-</script>
+<script src="/assets/nav.js"></script>
 </body>
 </html>

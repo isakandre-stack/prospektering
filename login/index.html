@@ -3,56 +3,53 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <title>Logg inn — dialr</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-:root{
-  --bg:#0a0a0f;--bg2:#111118;--bg3:#18181f;--border:#22222e;--border2:#2e2e3e;
-  --text:#f0f0f5;--muted:#6b6b80;--muted2:#4a4a5a;--accent:#7c6af7;--accent2:#9b8cff;
-  --accent-bg:rgba(124,106,247,0.08);--accent-border:rgba(124,106,247,0.25);
-  --green:#34d399;--red:#f87171;
-}
-body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;min-height:100vh;display:flex;align-items:center;justify-content:center;-webkit-font-smoothing:antialiased;}
-body::after{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");pointer-events:none;z-index:0;opacity:0.4;}
-.wrap{width:100%;max-width:400px;padding:24px;position:relative;z-index:1;}
-.card{background:var(--bg2);border:1px solid var(--border);border-radius:20px;padding:40px;position:relative;overflow:hidden;}
-.card::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--accent),transparent);}
-.logo{font-family:'DM Mono',monospace;font-size:28px;font-weight:500;color:var(--text);text-align:center;margin-bottom:8px;}
-.logo span{color:var(--accent)}
-.tagline{font-size:14px;color:var(--muted);text-align:center;margin-bottom:32px;}
-.tabs{display:flex;gap:2px;background:var(--bg3);border-radius:10px;padding:4px;margin-bottom:28px;}
-.tab{flex:1;padding:8px;border-radius:7px;font-size:13px;font-weight:500;cursor:pointer;border:none;background:transparent;color:var(--muted);transition:all 0.15s;font-family:'Inter',sans-serif;}
-.tab.active{background:var(--bg2);color:var(--text);}
+:root{--bg:#f6f5f1;--card:#fff;--ink:#141414;--muted:#55554f;--muted2:#6d6d66;--line:#e4e2da;--line2:#d9d6cc;--accent:#0e6b4f;--accent-bg:#e3efe9;--red:#b42318}
+body{background:var(--bg);color:var(--ink);font-family:'Inter',sans-serif;min-height:100vh;display:flex;align-items:center;justify-content:center;-webkit-font-smoothing:antialiased;}
+.wrap{width:100%;max-width:440px;padding:24px;}
+.card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:40px;box-shadow:0 20px 50px rgba(20,20,20,.06);}
+.logo{font-family:'Space Grotesk',sans-serif;font-size:28px;font-weight:700;letter-spacing:-.5px;color:var(--ink);text-align:center;margin-bottom:8px;display:block;text-decoration:none;}
+.logo span{color:inherit}
+.tagline{font-size:14px;color:var(--muted);text-align:center;margin-bottom:28px;}
+.tabs{display:flex;gap:4px;background:#f1efe8;border-radius:999px;padding:4px;margin-bottom:26px;}
+.tab{flex:1;padding:10px;border-radius:999px;font-size:14px;font-weight:500;cursor:pointer;border:none;background:transparent;color:var(--muted);transition:all .15s;font-family:'Inter',sans-serif;}
+.tab.active{background:#fff;color:var(--ink);font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.06);}
 .field{margin-bottom:16px;}
-.field label{display:block;font-size:12px;color:var(--muted);font-family:'DM Mono',monospace;letter-spacing:0.08em;text-transform:uppercase;margin-bottom:8px;}
-.field input{width:100%;background:var(--bg3);border:1.5px solid var(--border2);border-radius:10px;padding:14px 16px;font-family:'Inter',sans-serif;font-size:15px;color:var(--text);outline:none;transition:border-color 0.15s;}
-.field input:focus{border-color:var(--accent);}
-.field input::placeholder{color:var(--muted2)}
-.btn{width:100%;height:50px;background:var(--accent);border:none;border-radius:10px;color:#fff;font-size:15px;font-weight:600;cursor:pointer;font-family:'Inter',sans-serif;transition:all 0.15s;margin-top:8px;display:flex;align-items:center;justify-content:center;gap:8px;}
-.btn:hover{background:var(--accent2);transform:translateY(-1px)}
-.btn:disabled{opacity:0.4;cursor:not-allowed;transform:none}
-.msg{margin-top:16px;padding:12px 16px;border-radius:8px;font-size:13px;display:none;}
-.msg.error{background:rgba(248,113,113,0.08);border:1px solid rgba(248,113,113,0.2);color:var(--red);}
-.msg.success{background:rgba(52,211,153,0.08);border:1px solid rgba(52,211,153,0.2);color:var(--green);}
-.spin{display:inline-block;width:15px;height:15px;border:2px solid rgba(255,255,255,0.2);border-top-color:#fff;border-radius:50%;animation:spin 0.55s linear infinite;}
+.field label{display:block;font-size:14px;font-weight:500;color:var(--ink);margin-bottom:8px;}
+.field input{width:100%;background:#fff;border:1px solid var(--line2);border-radius:10px;padding:14px 16px;font-family:'Inter',sans-serif;font-size:16px;color:var(--ink);outline:none;transition:border-color .15s;}
+.field input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-bg);}
+.field input::placeholder{color:#9a9a92}
+.btn{width:100%;height:52px;background:var(--accent);border:none;border-radius:999px;color:#fff;font-size:15px;font-weight:600;cursor:pointer;font-family:'Inter',sans-serif;transition:opacity .15s;margin-top:8px;display:flex;align-items:center;justify-content:center;gap:8px;}
+.btn:hover{opacity:.9}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.msg{margin-top:16px;padding:14px 16px;border-radius:12px;font-size:14px;line-height:1.55;display:none;}
+.msg.error{background:#fdecea;color:var(--red);}
+.msg.success{background:var(--accent-bg);color:var(--accent);}
+.msg a{color:inherit}
+.spin{display:inline-block;width:15px;height:15px;border:2px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:spin .55s linear infinite;}
 @keyframes spin{to{transform:rotate(360deg)}}
 .divider{display:flex;align-items:center;gap:12px;margin:20px 0;}
-.divider::before,.divider::after{content:'';flex:1;height:1px;background:var(--border2);}
-.divider span{font-size:12px;color:var(--muted2);font-family:'DM Mono',monospace;}
-.btn-google{width:100%;height:50px;background:var(--bg3);border:1.5px solid var(--border2);border-radius:10px;color:var(--text);font-size:14px;font-weight:500;cursor:pointer;font-family:'Inter',sans-serif;transition:all 0.15s;display:flex;align-items:center;justify-content:center;gap:10px;margin-top:0;}
-.btn-google:hover{border-color:var(--accent);background:var(--bg2);transform:translateY(-1px);}
+.divider::before,.divider::after{content:'';flex:1;height:1px;background:var(--line);}
+.divider span{font-size:13px;color:#8a8a82;}
+.btn-google{width:100%;height:52px;background:#fff;border:1px solid var(--line2);border-radius:12px;color:var(--ink);font-size:15px;font-weight:500;cursor:pointer;font-family:'Inter',sans-serif;transition:border-color .15s;display:flex;align-items:center;justify-content:center;gap:10px;}
+.btn-google:hover{border-color:var(--accent);}
 .btn-google svg{flex-shrink:0;}
+.legal-note{margin-top:18px;font-size:13px;line-height:1.6;color:var(--muted2);text-align:center}
+.legal-note a{color:var(--accent)}
+.back{display:block;text-align:center;margin-top:18px;font-size:14px;color:var(--muted2);text-decoration:none}
 </style>
 </head>
 <body>
 <div class="wrap">
   <div class="card">
-    <div class="logo">dial<span>r</span></div>
+    <a class="logo" href="/">dialr</a>
     <div class="tagline">Finn direktenummeret til daglig leder</div>
 
     <div class="tabs">
@@ -101,7 +98,9 @@ body::after{content:'';position:fixed;inset:0;background-image:url("data:image/s
     </div>
 
     <div class="msg" id="authMsg"></div>
+    <p class="legal-note">Ved å opprette bruker godtar du <a href="/vilkar/">vilkårene</a> og <a href="/personvern/">personvernerklæringen</a>.</p>
   </div>
+  <a class="back" href="/">Tilbake til forsiden</a>
 </div>
 
 <script>
