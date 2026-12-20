@@ -139,7 +139,7 @@ async function doLogin() {
   
   if(!profile || !profile.approved) {
     await sb.auth.signOut();
-    showMsg('Kontoen din er ikke godkjent ennå. Ta kontakt med Isak.', 'error');
+    showMsg('Kontoen din er ikke godkjent ennå. Har du betalt, godkjenner vi den så snart vi har sjekket betalingen.', 'error');
     setLoading('login', false);
     return;
   }
@@ -154,7 +154,7 @@ async function doRegister() {
   if(password.length < 6) { showMsg('Passordet må være minst 6 tegn.', 'error'); return; }
   
   setLoading('register', true);
-  const { error } = await sb.auth.signUp({ email, password });
+  const { data: signUpData, error } = await sb.auth.signUp({ email, password });
   
   if(error) {
     showMsg(error.message, 'error');
@@ -165,7 +165,7 @@ async function doRegister() {
   // Add to profiles table as not approved
   await sb.from('profiles').insert({ email, approved: false, access_level: 'full' });
   
-  showMsg('Konto opprettet! Isak må godkjenne tilgangen din før du kan logge inn.', 'success');
+  showPay(email, signUpData?.user?.id);
   setLoading('register', false);
 }
 
@@ -179,6 +179,20 @@ function showMsg(msg, type) {
   const el = document.getElementById('authMsg');
   el.textContent = msg;
   el.className = 'msg ' + type;
+  el.style.display = 'block';
+}
+
+// Betaling: send nye brukere til Stripe med e-post fylt inn og kobling til kontoen
+const STRIPE_LINK = 'https://buy.stripe.com/28E4gz6OueenbNv7RDe3e00';
+function showPay(email, userId){
+  const el = document.getElementById('authMsg');
+  el.textContent = 'Konto opprettet! Neste steg er å betale abonnementet. Når betalingen er registrert, godkjenner vi kontoen din, vanligvis samme dag. Blir du ikke godkjent, får du pengene tilbake.';
+  el.className = 'msg success';
+  const url = STRIPE_LINK + '?prefilled_email=' + encodeURIComponent(email || '') + (userId ? '&client_reference_id=' + encodeURIComponent(userId) : '');
+  const a = document.createElement('a');
+  a.href = url; a.textContent = 'Gå til betaling (249 kr/mnd)';
+  a.style.cssText = 'display:block;margin-top:12px;font-weight:600;text-decoration:underline;';
+  el.appendChild(a);
   el.style.display = 'block';
 }
 
@@ -202,11 +216,12 @@ sb.auth.getSession().then(async ({ data: { session } }) => {
     } else if(session && !profile) {
       // New Google user — insert into profiles as not approved
       await sb.from('profiles').insert({ email: session.user.email, approved: false, access_level: 'full' });
+      const uid = session.user.id, mail = session.user.email;
       await sb.auth.signOut();
-      showMsg('Konto opprettet! Isak må godkjenne tilgangen din før du kan logge inn.', 'success');
+      showPay(mail, uid);
     } else if(profile && !profile.approved) {
       await sb.auth.signOut();
-      showMsg('Kontoen din er ikke godkjent ennå. Ta kontakt med Isak.', 'error');
+      showMsg('Kontoen din er ikke godkjent ennå. Har du betalt, godkjenner vi den så snart vi har sjekket betalingen.', 'error');
     }
   }
 });
