@@ -116,7 +116,8 @@
     <a href="/pris/">Pris</a>
     <a href="/om-oss/">Om dialr</a>
     <a href="/kontakt/">Kontakt</a>
-    <a class="btn btn-dark" href="/login/" data-auth="out">Logg inn</a>
+    <a href="/login/" data-auth="out">Logg inn</a>
+    <a class="btn btn-accent" href="/login/?ny" data-auth="out">Kom i gang</a>
     <a class="btn btn-dark" href="/minside/" data-auth="in" style="display:none">Min side</a>
     <button class="btn btn-ghost" onclick="doLogout()" data-auth="in" style="display:none">Logg ut</button>
   </nav>
@@ -214,7 +215,7 @@
         <li>Ringeliste, samtalelogg og rapporter</li>
         <li>Ingen bindingstid</li>
       </ul>
-      <a class="btn btn-light" href="/login/">Opprett bruker</a>
+      <a class="btn btn-light" href="/login/?ny">Opprett bruker</a>
     </div>
 </section>
 
@@ -222,7 +223,7 @@
   <div class="cta-band">
     <h2>Neste samtale kan gå rett til sjefen</h2>
     <p>Opprett bruker og gjør ditt første oppslag i dag.</p>
-    <a class="btn btn-light" id="heroCta" href="/login/">Kom i gang</a>
+    <a class="btn btn-light" id="heroCta" href="/login/?ny">Opprett bruker</a>
   </div>
 </section>
 <footer class="site-footer">
@@ -239,12 +240,13 @@
   // Søkefeltet: innloggede går til Min side, andre til innlogging
   document.getElementById("heroSearch").addEventListener("submit",function(e){
     e.preventDefault();
-    window.location.href = window.__innlogget ? "/minside/" : "/login/";
+    window.location.href = window.__innlogget ? "/minside/" : "/login/?ny";
   });
   document.addEventListener("dialr:innlogget",function(){
     window.__innlogget=true;
     var n=document.getElementById("heroNote"); if(n) n.textContent="Du er logget inn. Oppslag gjør du i Min side.";
     var c=document.getElementById("heroCta"); if(c){ c.textContent="Gå til Min side"; c.href="/minside/"; }
+    document.querySelectorAll('a[href="/login/?ny"]').forEach(function(a){ a.href="/minside/"; a.textContent="Gå til Min side"; });
   });
 
   // Ord som bytter i overskriften

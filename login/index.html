@@ -54,7 +54,7 @@ body{background:var(--bg);color:var(--ink);font-family:'Inter',sans-serif;min-he
 
     <div class="tabs">
       <button class="tab active" id="loginTab" onclick="switchAuthTab('login')">Logg inn</button>
-      <button class="tab" id="registerTab" onclick="switchAuthTab('register')">Registrer</button>
+      <button class="tab" id="registerTab" onclick="switchAuthTab('register')">Opprett bruker</button>
     </div>
 
     <div id="loginForm">
@@ -205,6 +205,9 @@ async function doGoogleLogin() {
   });
   if(error) showMsg('Kunne ikke starte Google-innlogging.', 'error');
 }
+
+// Kom rett til registrering fra «Kom i gang» og «Opprett bruker» (/login/?ny)
+if (/[?&]ny\b/.test(location.search) || location.hash === '#registrer') switchAuthTab('register');
 
 // Check if already logged in
 sb.auth.getSession().then(async ({ data: { session } }) => {
