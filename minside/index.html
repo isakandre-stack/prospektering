@@ -1146,6 +1146,11 @@ nav{display:flex;align-items:center;justify-content:space-between;padding:24px 0
   </div>
 
   <div class="prospekt-panel" id="ppanel-bulk">
+    <div id="pProKrav" style="display:none;padding:28px;border:1px solid var(--border);border-radius:14px;text-align:center;margin-bottom:20px">
+      <div style="font-size:17px;font-weight:600;margin-bottom:8px">Masseoppslag er med i Pro</div>
+      <div style="font-size:14px;color:var(--muted);margin-bottom:16px">Med Pro laster du opp en Excel-liste og får tilbake kontakter for hele listen, og 50 numre om dagen i stedet for 20.</div>
+      <a href="/kontakt/" class="run-btn" style="text-decoration:none;display:inline-flex">Ta kontakt for å oppgradere</a>
+    </div>
     <div id="prospektUploadSection">
       <div class="prospekt-dropzone" id="pDropZone">
         <input type="file" id="pFileInput" accept=".xlsx,.xls">
@@ -3358,7 +3363,7 @@ function switchProspektTab(t){
   document.querySelectorAll(".prospekt-panel").forEach(p=>p.classList.remove("active"));
   document.getElementById("ptab-"+t).classList.add("active");
   document.getElementById("ppanel-"+t).classList.add("active");
-  if(t === "bulk") loadProspektJobs();
+  if(t === "bulk"){ loadProspektJobs(); loadProspektKvote(); }
 }
 
 async function prospektAuthHeaders(){
@@ -3387,6 +3392,11 @@ async function loadProspektKvote(){
     const r = await fetch(`${PROSPEKT_API}/usage`, {headers: await prospektAuthHeaders()});
     if(!r.ok) return;
     const d = await r.json();
+    // Enkel-abonnement: vis oppgraderingskort i stedet for opplasting
+    const enkel = d.plan === "enkel";
+    const krav = document.getElementById("pProKrav"), opp = document.getElementById("prospektUploadSection");
+    if(krav) krav.style.display = enkel ? "block" : "none";
+    if(opp && enkel) opp.style.display = "none";
     if(d.token_grense == null){ el.style.display = "none"; return; }
     const igjen = Math.max(0, d.token_grense - (d.tokens || 0));
     el.textContent = `Telefonnumre i dag: ${d.tokens || 0} av ${d.token_grense} brukt (${igjen} igjen). Oppslag uten nummer er gratis.`;

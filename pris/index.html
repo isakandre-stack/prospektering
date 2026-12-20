@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-<title>Pris – dialr 249 kr per måned</title>
-<meta name="description" content="dialr koster 249 kr per måned med inntil 50 direktenumre per dag. Oppslag uten treff er gratis. Ingen bindingstid.">
+<title>Pris – dialr Enkel 299 kr og Pro 549 kr per måned</title>
+<meta name="description" content="dialr Enkel koster 299 kr i måneden med 20 direktenumre per dag. Pro koster 549 kr med 50 numre per dag og masseoppslag. Ingen bindingstid.">
 <meta name="robots" content="index, follow">
-<meta property="og:title" content="Pris – dialr 249 kr per måned">
-<meta property="og:description" content="dialr koster 249 kr per måned med inntil 50 direktenumre per dag. Oppslag uten treff er gratis. Ingen bindingstid.">
+<meta property="og:title" content="Pris – dialr Enkel 299 kr og Pro 549 kr per måned">
+<meta property="og:description" content="dialr Enkel koster 299 kr i måneden med 20 direktenumre per dag. Pro koster 549 kr med 50 numre per dag og masseoppslag. Ingen bindingstid.">
 <meta property="og:url" content="https://dialr.no/pris">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="dialr">
@@ -28,13 +28,22 @@
     "@type": "Brand",
     "name": "dialr"
   },
-  "offers": {
-    "@type": "Offer",
-    "price": "249",
-    "priceCurrency": "NOK",
-    "availability": "https://schema.org/InStock",
-    "url": "https://dialr.no/pris/"
-  }
+  "offers": [
+    {
+      "@type": "Offer",
+      "name": "Enkel",
+      "price": "299",
+      "priceCurrency": "NOK",
+      "url": "https://dialr.no/pris/"
+    },
+    {
+      "@type": "Offer",
+      "name": "Pro",
+      "price": "549",
+      "priceCurrency": "NOK",
+      "url": "https://dialr.no/pris/"
+    }
+  ]
 }
 </script>
 <script type="application/ld+json">
@@ -47,7 +56,15 @@
       "name": "Hva koster dialr?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "249 kr per måned. Ingen oppstartskostnad og ingen bindingstid."
+        "text": "Enkel koster 299 kr i måneden og Pro 549 kr i måneden. Ingen oppstartskostnad og ingen bindingstid."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Hva er forskjellen på Enkel og Pro?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Enkel gir 20 telefonnumre om dagen og enkeltoppslag. Pro gir 50 numre om dagen og masseoppslag, der du laster opp en Excel-liste og får tilbake hele listen med kontakter."
       }
     },
     {
@@ -55,7 +72,15 @@
       "name": "Hva teller som et nummer?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Hvert oppslag som gir deg et telefonnummer bruker ett av de 50 numrene dine for dagen. Oppslag uten treff er gratis. Kvoten fylles opp igjen ved midnatt."
+        "text": "Hvert oppslag som gir deg et telefonnummer bruker ett av dagens numre. Oppslag uten treff er gratis. Kvoten fylles opp igjen ved midnatt."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Kan jeg bytte abonnement?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ja. Ta kontakt, så flytter vi deg mellom Enkel og Pro."
       }
     },
     {
@@ -81,14 +106,6 @@
         "@type": "Answer",
         "text": "Nei, hver bruker er personlig. Ta kontakt for teamavtale."
       }
-    },
-    {
-      "@type": "Question",
-      "name": "Hva skjer når dagens numre er brukt opp?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Du kan fortsatt bruke ringelisten og alt annet i Min side. Nye oppslag åpner igjen ved midnatt."
-      }
     }
   ]
 }
@@ -110,37 +127,20 @@
 </header>
 <section class="wrap hero center">
   <span class="pill">Pris</span>
-  <h1>Én pris. Betal for numrene du får.</h1>
-  <p class="lead">Ingen oppsett og ingen binding. Si opp når du vil.</p>
+  <h1>To abonnement. Betal for numrene du får.</h1>
+  <p class="lead">Velg Enkel hvis du slår opp ett og ett selskap. Velg Pro hvis du vil laste opp hele lister. Ingen binding.</p>
 </section>
-<section class="wrap" style="padding-bottom:80px;display:flex;flex-wrap:wrap;gap:28px;justify-content:center;align-items:stretch">
-  <div style="flex:0 1 460px;min-width:0;display:flex"><div class="price">
-      <div class="muted">Dialr</div>
-      <div class="price-amount"><b>249 kr</b><span class="muted">per måned</span></div>
-      <ul class="checks">
-        <li>Inntil 50 direktenumre per dag</li>
-        <li>Enkeltoppslag og masseoppslag via Excel</li>
-        <li>Ringeliste, samtalelogg og rapporter</li>
-        <li>Ingen bindingstid</li>
-      </ul>
-      <a class="btn btn-light" href="/login/?ny">Opprett bruker</a>
-    </div></div>
-  <div class="card" style="flex:0 1 460px;min-width:0;padding:38px">
-    <h2 style="font-size:28px">Hva teller som et nummer?</h2>
-    <p>Hvert oppslag som gir deg et telefonnummer bruker ett av de 50 numrene dine for dagen. Kvoten fylles opp igjen ved midnatt.</p>
-    <p>Trenger du mer, eller vil du ha Dialr for hele teamet? Ta kontakt, så finner vi en løsning.</p>
-    <a href="/kontakt/" style="color:var(--accent);font-weight:600;margin-top:auto">Ta kontakt</a>
-  </div>
-</section>
+<section class="wrap" style="padding-bottom:80px"><div class="price-pair"><div class="price price-light"><div class="price-top"><div class="price-name">Enkel</div></div><div class="price-amount"><b>299 kr</b><span class="muted">per måned</span></div><p class="price-desc">For deg som slår opp ett og ett selskap mens du ringer.</p><ul class="checks"><li>20 direktenumre per dag</li><li>Enkeltoppslag</li><li>Ringeliste, samtalelogg og rapporter</li><li>Ingen bindingstid</li></ul><a class="btn btn-dark" href="/login/?ny&plan=enkel">Velg Enkel</a></div><div class="price"><div class="price-top"><div class="price-name">Pro</div><span class="price-badge">Mest valgt</span></div><div class="price-amount"><b>549 kr</b><span class="muted">per måned</span></div><p class="price-desc">For deg som bygger lister og ringer kampanjer.</p><ul class="checks"><li>50 direktenumre per dag</li><li>Enkeltoppslag og masseoppslag via Excel</li><li>Eksport til Excel</li><li>Ringeliste, samtalelogg og rapporter</li><li>Ingen bindingstid</li></ul><a class="btn btn-light" href="/login/?ny&plan=pro">Velg Pro</a></div></div><p class="note" style="margin-top:20px">Oppslag uten telefonnummer koster ingenting. Trenger du mer, eller vil du ha Dialr for hele teamet? <a href="/kontakt/" style="color:var(--accent)">Ta kontakt</a>.</p></section>
 <section class="narrow section" style="padding-top:40px">
   <h2 style="margin-bottom:20px">Vanlige spørsmål</h2>
   <div class="faq">
-    <details><summary>Hva koster dialr?</summary><p>249 kr per måned. Ingen oppstartskostnad og ingen bindingstid.</p></details>
-    <details><summary>Hva teller som et nummer?</summary><p>Hvert oppslag som gir deg et telefonnummer bruker ett av de 50 numrene dine for dagen. Oppslag uten treff er gratis. Kvoten fylles opp igjen ved midnatt.</p></details>
+    <details><summary>Hva koster dialr?</summary><p>Enkel koster 299 kr i måneden og Pro 549 kr i måneden. Ingen oppstartskostnad og ingen bindingstid.</p></details>
+    <details><summary>Hva er forskjellen på Enkel og Pro?</summary><p>Enkel gir 20 telefonnumre om dagen og enkeltoppslag. Pro gir 50 numre om dagen og masseoppslag, der du laster opp en Excel-liste og får tilbake hele listen med kontakter.</p></details>
+    <details><summary>Hva teller som et nummer?</summary><p>Hvert oppslag som gir deg et telefonnummer bruker ett av dagens numre. Oppslag uten treff er gratis. Kvoten fylles opp igjen ved midnatt.</p></details>
+    <details><summary>Kan jeg bytte abonnement?</summary><p>Ja. Ta kontakt, så flytter vi deg mellom Enkel og Pro.</p></details>
     <details><summary>Kan jeg si opp når jeg vil?</summary><p>Ja. Du betaler for måneden du er i, og kan avslutte når som helst.</p></details>
     <details><summary>Hvordan betaler jeg?</summary><p>Med kort via Stripe når du oppretter bruker. Blir du ikke godkjent, får du pengene tilbake.</p></details>
     <details><summary>Kan hele teamet bruke samme bruker?</summary><p>Nei, hver bruker er personlig. Ta kontakt for teamavtale.</p></details>
-    <details><summary>Hva skjer når dagens numre er brukt opp?</summary><p>Du kan fortsatt bruke ringelisten og alt annet i Min side. Nye oppslag åpner igjen ved midnatt.</p></details>
   </div>
 </section>
 <footer class="site-footer">

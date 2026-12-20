@@ -43,6 +43,12 @@ body{background:var(--bg);color:var(--ink);font-family:'Inter',sans-serif;min-he
 .btn-google svg{flex-shrink:0;}
 .legal-note{margin-top:18px;font-size:13px;line-height:1.6;color:var(--muted2);text-align:center}
 .legal-note a{color:var(--accent)}
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px}
+.plan{border:1px solid var(--line2);border-radius:14px;padding:14px;cursor:pointer;display:flex;flex-direction:column;gap:4px;position:relative}
+.plan input{position:absolute;opacity:0;pointer-events:none}
+.plan b{font-size:15px}.plan span{font-size:13px;color:var(--muted)}
+.plan:has(input:checked){border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-bg)}
+.plan:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:2px}
 .back{display:block;text-align:center;margin-top:18px;font-size:14px;color:var(--muted2);text-decoration:none}
 </style>
 </head>
@@ -78,6 +84,11 @@ body{background:var(--bg);color:var(--ink);font-family:'Inter',sans-serif;min-he
     </div>
 
     <div id="registerForm" style="display:none">
+      <fieldset class="plans" style="border:0;padding:0;margin:0 0 18px">
+        <legend style="font-size:14px;font-weight:500;margin-bottom:8px">Velg abonnement</legend>
+        <label class="plan"><input type="radio" name="plan" value="enkel"><b>Enkel</b><span>299 kr/mnd · 20 numre/dag</span></label>
+        <label class="plan"><input type="radio" name="plan" value="pro" checked><b>Pro</b><span>549 kr/mnd · 50 numre/dag + masseoppslag</span></label>
+      </fieldset>
       <div class="field">
         <label>E-post</label>
         <input type="email" id="regEmail" placeholder="din@epost.no">
@@ -162,7 +173,7 @@ async function doRegister() {
   }
 
   // Add to profiles table as not approved
-  await sb.from('profiles').insert({ email, approved: false, access_level: 'full' });
+  await sb.from('profiles').insert({ email, approved: false, access_level: 'full', plan: valgtPlan() });
   
   showPay(email, signUpData?.user?.id);
   setLoading('register', false);
@@ -182,14 +193,26 @@ function showMsg(msg, type) {
 }
 
 // Betaling: send nye brukere til Stripe med e-post fylt inn og kobling til kontoen
-const STRIPE_LINK = 'https://buy.stripe.com/28E4gz6OueenbNv7RDe3e00';
+// Én betalingslenke per abonnement i Stripe
+const STRIPE_LINKS = {
+  enkel: 'STRIPE_LENKE_ENKEL',
+  pro:   'STRIPE_LENKE_PRO'
+};
+function valgtPlan(){
+  const r = document.querySelector('input[name="plan"]:checked');
+  let p = r ? r.value : null;
+  if(!p){ try{ p = sessionStorage.getItem('dialr_plan'); }catch(_){} }
+  return p === 'enkel' ? 'enkel' : 'pro';
+}
+const PLAN_NAVN = { enkel: 'Enkel, 299 kr/mnd', pro: 'Pro, 549 kr/mnd' };
 function showPay(email, userId){
   const el = document.getElementById('authMsg');
   el.textContent = 'Konto opprettet! Neste steg er å betale abonnementet. Når betalingen er registrert, godkjenner vi kontoen din, vanligvis samme dag. Blir du ikke godkjent, får du pengene tilbake.';
   el.className = 'msg success';
-  const url = STRIPE_LINK + '?prefilled_email=' + encodeURIComponent(email || '') + (userId ? '&client_reference_id=' + encodeURIComponent(userId) : '');
+  const plan = valgtPlan();
+  const url = STRIPE_LINKS[plan] + '?prefilled_email=' + encodeURIComponent(email || '') + (userId ? '&client_reference_id=' + encodeURIComponent(userId) : '');
   const a = document.createElement('a');
-  a.href = url; a.textContent = 'Gå til betaling (249 kr/mnd)';
+  a.href = url; a.textContent = 'Gå til betaling (' + PLAN_NAVN[plan] + ')';
   a.style.cssText = 'display:block;margin-top:12px;font-weight:600;text-decoration:underline;';
   el.appendChild(a);
   el.style.display = 'block';
@@ -208,6 +231,14 @@ async function doGoogleLogin() {
 
 // Kom rett til registrering fra «Kom i gang» og «Opprett bruker» (/login/?ny)
 if (/[?&]ny\b/.test(location.search) || location.hash === '#registrer') switchAuthTab('register');
+(function(){
+  const m = location.search.match(/[?&]plan=(enkel|pro)\b/);
+  let lagret = null; try{ lagret = sessionStorage.getItem('dialr_plan'); }catch(_){}
+  const start = m ? m[1] : lagret;
+  if(start){ const r = document.querySelector('input[name="plan"][value="'+start+'"]'); if(r) r.checked = true; }
+  document.querySelectorAll('input[name="plan"]').forEach(r => r.addEventListener('change', () => { try{ sessionStorage.setItem('dialr_plan', valgtPlan()); }catch(_){} }));
+  try{ if(!sessionStorage.getItem('dialr_plan') || m) sessionStorage.setItem('dialr_plan', valgtPlan()); }catch(_){}
+})();
 
 // Check if already logged in
 sb.auth.getSession().then(async ({ data: { session } }) => {
@@ -217,7 +248,7 @@ sb.auth.getSession().then(async ({ data: { session } }) => {
       window.location.href = '/minside/';
     } else if(session && !profile) {
       // New Google user — insert into profiles as not approved
-      await sb.from('profiles').insert({ email: session.user.email, approved: false, access_level: 'full' });
+      await sb.from('profiles').insert({ email: session.user.email, approved: false, access_level: 'full', plan: valgtPlan() });
       const uid = session.user.id, mail = session.user.email;
       await sb.auth.signOut();
       showPay(mail, uid);
