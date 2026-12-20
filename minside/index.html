@@ -1095,6 +1095,7 @@ nav{display:flex;align-items:center;justify-content:space-between;padding:24px 0
 <div id="view-prospekt">
   <div class="page-title">Prospektering</div>
   <div class="page-sub">Slå opp org.nr og få direktenummer til daglig leder eller økonomisjef automatisk.</div>
+  <div id="pKvote" style="display:none;font-size:13px;color:var(--muted);margin:-6px 0 14px;"></div>
 
   <div class="prospekt-tabs">
     <button class="prospekt-tab active" id="ptab-single" onclick="switchProspektTab('single')">Enkeltoppslag</button>
@@ -1303,6 +1304,7 @@ function showRapport(){
 
 function showProspekt(){
   setActiveView("view-prospekt");
+  loadProspektKvote();
 }
 
 // ===== ANBUD =====
@@ -3377,6 +3379,22 @@ async function prospektDownloadJob(jobId){
   }catch(e){ alert("Kunne ikke laste ned filen. Prøv igjen."); }
 }
 
+// Dagens kvote: telefonnumre (tokens) brukt i dag
+async function loadProspektKvote(){
+  const el = document.getElementById("pKvote");
+  if(!el) return;
+  try{
+    const r = await fetch(`${PROSPEKT_API}/usage`, {headers: await prospektAuthHeaders()});
+    if(!r.ok) return;
+    const d = await r.json();
+    if(d.token_grense == null){ el.style.display = "none"; return; }
+    const igjen = Math.max(0, d.token_grense - (d.tokens || 0));
+    el.textContent = `Telefonnumre i dag: ${d.tokens || 0} av ${d.token_grense} brukt (${igjen} igjen). Oppslag uten nummer er gratis.`;
+    el.style.color = igjen === 0 ? "var(--red)" : "var(--muted)";
+    el.style.display = "block";
+  }catch(e){}
+}
+
 document.getElementById("pSingleInput").addEventListener("keydown",e=>{if(e.key==="Enter")doProspektSingle()});
 async function doProspektSingle(){
   const org=document.getElementById("pSingleInput").value.replace(/[\s.]/g,"");
@@ -3388,7 +3406,16 @@ async function doProspektSingle(){
   document.getElementById("pSingleBtn").disabled=true;
   try{
     const r=await fetch(`${PROSPEKT_API}/lookup?orgnr=${org}`, {headers: await prospektAuthHeaders()});
-    const d=await r.json();
+    const d=await r.json().catch(()=>({}));
+    if(!r.ok){
+      document.getElementById("pSErrTxt").textContent = d.error || (r.status===429 ? "For mange oppslag. Vent litt og prøv igjen." : "Noe gikk galt.");
+      document.getElementById("pSErr").style.display="flex";
+      document.getElementById("pSSpin").style.display="none";
+      document.getElementById("pSBtnTxt").textContent="Søk opp";
+      document.getElementById("pSingleBtn").disabled=false;
+      loadProspektKvote();
+      return;
+    }
     document.getElementById("pResFirm").textContent=d["Firmanavn"]||"Ukjent";
     document.getElementById("pResOrgnr").textContent=d["Org.nr"]||org;
     prospektSetVal("pResBransje",d["Bransje"]);
@@ -3435,6 +3462,7 @@ async function doProspektSingle(){
       rollerWrap.style.display = "none";
     }
     document.getElementById("pResultCard").style.display="block";
+    loadProspektKvote();
   }catch{document.getElementById("pSErrTxt").textContent="Noe gikk galt.";document.getElementById("pSErr").style.display="flex";}
   document.getElementById("pSSpin").style.display="none";
   document.getElementById("pSBtnTxt").textContent="Søk opp";
@@ -3507,7 +3535,7 @@ document.getElementById("pRunBtn").addEventListener("click",async()=>{
       return;
     }
     const r = await fetch(`${PROSPEKT_API}/upload`, {method:"POST", body:formData, headers: await prospektAuthHeaders()});
-    const d = await r.json();
+    const d = await r.json().catch(()=>({error: r.status===429 ? "For mange opplastinger. Vent litt og prøv igjen." : "Noe gikk galt."}));
     if(d.error){
       document.getElementById("pBErrTxt").textContent=d.error;
       document.getElementById("pBErr").style.display="flex";
@@ -3545,7 +3573,7 @@ function pollProspektJobStatus(jobId, total){
       document.getElementById("pProgCur").textContent=d.current ? `Slår opp ${d.current}` : "";
       if(d.status === "done"){
         clearInterval(prospektPollInterval);
-        document.getElementById("pProgCur").textContent = d.error ? `Feilet: ${d.error}` : "Ferdig!";
+        document.getElementById("pProgCur").textContent = d.error ? `Feilet: ${d.error}` : (d.melding || "Ferdig!");
         document.getElementById("pBarFill").style.width="100%";
         document.getElementById("pProgCount").textContent=`${t} / ${t}`;
         if(!d.error && d.list_id){
@@ -3553,6 +3581,7 @@ function pollProspektJobStatus(jobId, total){
           document.getElementById("pDlJobBtn").onclick=()=>prospektDownloadJob(jobId);
         }
         loadProspektJobs();
+        loadProspektKvote();
       }
     }catch(e){}
   };
@@ -3607,6 +3636,7 @@ function renderProspektJobs(jobs){
       <div class="list-info">
         <div class="list-name">${prospektEsc(name)}</div>
         <div class="list-meta">${when} &nbsp;·&nbsp; ${progress}${prospektStatusBadge(job)}</div>
+        ${job.melding ? `<div class="list-meta" style="color:var(--yellow);">${prospektEsc(job.melding)}</div>` : ""}
       </div>
       <div class="list-actions">${action}</div>
     </div>`;
