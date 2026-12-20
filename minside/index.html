@@ -3482,7 +3482,7 @@ function toggleProspektRoller(){
 }
 
 function prospektSetVal(id,val){const el=document.getElementById(id);el.textContent=val||"Ikke funnet";el.className="ring-value"+(val?"":" empty");}
-function prospektTagClass(k){const l=(k||"").toLowerCase();if(l.includes("nettside"))return"prospekt-tag prospekt-source-nettside";if(l.includes("1881"))return"prospekt-tag prospekt-source-1881";if(l.includes("br"))return"prospekt-tag prospekt-source-brreg";return"prospekt-tag prospekt-source-empty";}
+function prospektTagClass(k){const l=(k||"").toLowerCase();if(l.includes("nettside"))return"prospekt-tag prospekt-source-nettside";if(l.includes("offentlig")||l.includes("1881")||l.includes("br"))return"prospekt-tag prospekt-source-brreg";return"prospekt-tag prospekt-source-empty";}
 
 // BULK
 const pDz=document.getElementById("pDropZone");
